@@ -1,3 +1,5 @@
+import { getCookieConsent, hasAcceptedCookies } from '@/lib/cookieConsent';
+
 export function injectTrackingCodes(codes: Array<{ id: number; name: string; script: string }>) {
     if (!Array.isArray(codes)) return;
 
@@ -28,27 +30,20 @@ export function injectTrackingCodes(codes: Array<{ id: number; name: string; scr
 }
 
 export function isCookieConsentValid(): boolean {
-    const consent = localStorage.getItem('cookie_consent_v1');
+    // Use CookieConsent library to check if analytics cookies are accepted
+    const consent = getCookieConsent();
     if (!consent) {
-        console.log('[Tracking Code] 🍪 Cookie consent not found');
+        console.log('[Tracking Code] 🍪 CookieConsent not initialized');
         return false;
     }
 
-    try {
-        const consentData = JSON.parse(consent);
-        if (!consentData.accepted) {
-            console.log('[Tracking Code] 🍪 Cookie consent rejected');
-            return false;
-        }
-
-        const expiresAt = new Date(consentData.expires_at);
-        const isValid = expiresAt >= new Date();
-
-        return isValid;
-    } catch (e) {
-        console.error('[Tracking Code] 🍪 Error parsing cookie consent:', e);
+    const hasAccepted = hasAcceptedCookies();
+    if (!hasAccepted) {
+        console.log('[Tracking Code] 🍪 Analytics cookies not accepted');
         return false;
     }
+
+    return true;
 }
 
 export function getInjectedTrackingCodes(): HTMLScriptElement[] {

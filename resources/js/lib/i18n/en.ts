@@ -6,6 +6,19 @@ export const enMessages = {
   'cookie.privacy': 'Privacy Policy',
   'cookie.reject': 'Reject all',
   'cookie.accept': 'Accept all',
+  'cookie.consent_modal.title': 'We use cookies',
+  'cookie.consent_modal.manage_preferences': 'Manage preferences',
+  'cookie.preferences_modal.title': 'Cookie Preferences',
+  'cookie.preferences_modal.save': 'Save preferences',
+  'cookie.preferences_modal.usage.title': 'Cookie usage',
+  'cookie.preferences_modal.usage.description':
+    'We use cookies to ensure the basic functionalities of the website and to enhance your online experience. You can choose for each category to opt-in/out whenever you want.',
+  'cookie.preferences_modal.necessary.title': 'Strictly necessary cookies',
+  'cookie.preferences_modal.necessary.description':
+    'These cookies are essential for the proper functioning of the website. Without these cookies, the website would not work properly.',
+  'cookie.preferences_modal.analytics.title': 'Analytics and Tracking cookies',
+  'cookie.preferences_modal.analytics.description':
+    'These cookies allow us to track and analyze website usage to improve your experience.',
   'hello.title': 'Hello World',
   'hello.subtitle': 'Welcome to Laravel with Inertia.js and React!',
   'hello.customer': 'Customer',

@@ -1,0 +1,238 @@
+/* Custom CookieConsent styles to match application color scheme */
+
+/* Primary color: #3B5FFF */
+:root {
+    --cc-primary-color: #3B5FFF;
+    --cc-primary-hover-color: #2B4FEF;
+    --cc-bg-color: #ffffff;
+    --cc-text-color: #1b1b18;
+    --cc-border-color: #e5e7eb;
+}
+
+/* Consent Modal Styling */
+.cm,
+.cc--consent .cm {
+    background: var(--cc-bg-color) !important;
+    border: 1px solid var(--cc-border-color) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+    color: var(--cc-text-color) !important;
+}
+
+.cm__title,
+.cm h2 {
+    color: var(--cc-text-color) !important;
+}
+
+.cm__desc,
+.cm p {
+    color: #6b7280 !important;
+}
+
+/* Primary Button (Accept All) */
+.cm__btn--primary,
+.cm__btn[data-role="all"],
+.cm .btn[data-role="all"],
+.cm button[data-role="all"] {
+    background-color: var(--cc-primary-color) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0.25rem !important;
+    font-weight: 500 !important;
+    transition: background-color 0.15s ease !important;
+    padding: 0.5rem 1rem !important;
+    cursor: pointer !important;
+}
+
+.cm__btn--primary:hover,
+.cm__btn--primary:focus,
+.cm__btn[data-role="all"]:hover,
+.cm__btn[data-role="all"]:focus,
+.cm .btn[data-role="all"]:hover,
+.cm .btn[data-role="all"]:focus,
+.cm button[data-role="all"]:hover,
+.cm button[data-role="all"]:focus {
+    background-color: var(--cc-primary-hover-color) !important;
+    outline: none !important;
+}
+
+/* Secondary Button (Reject/Necessary) */
+.cm__btn--secondary,
+.cm__btn[data-role="accept_necessary"],
+.cm .btn[data-role="accept_necessary"],
+.cm button[data-role="accept_necessary"] {
+    background-color: transparent !important;
+    color: var(--cc-text-color) !important;
+    border: 1px solid var(--cc-border-color) !important;
+    border-radius: 0.25rem !important;
+    font-weight: 500 !important;
+    transition: all 0.15s ease !important;
+    padding: 0.5rem 1rem !important;
+    cursor: pointer !important;
+}
+
+.cm__btn--secondary:hover,
+.cm__btn--secondary:focus,
+.cm__btn[data-role="accept_necessary"]:hover,
+.cm__btn[data-role="accept_necessary"]:focus,
+.cm .btn[data-role="accept_necessary"]:hover,
+.cm .btn[data-role="accept_necessary"]:focus,
+.cm button[data-role="accept_necessary"]:hover,
+.cm button[data-role="accept_necessary"]:focus {
+    background-color: #f9fafb !important;
+    border-color: #d1d5db !important;
+    outline: none !important;
+}
+
+/* Preferences Modal Styling */
+.pm,
+.cc--preferences .pm {
+    background: var(--cc-bg-color) !important;
+    border: 1px solid var(--cc-border-color) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1) !important;
+    color: var(--cc-text-color) !important;
+}
+
+.pm__title,
+.pm h2 {
+    color: var(--cc-text-color) !important;
+}
+
+/* Preferences Modal Buttons */
+.pm__btn,
+.pm .btn,
+.pm button[data-role] {
+    border-radius: 0.25rem !important;
+    font-weight: 500 !important;
+    transition: all 0.15s ease !important;
+    padding: 0.5rem 1rem !important;
+    cursor: pointer !important;
+}
+
+.pm__btn[data-role="accept_all"],
+.pm__btn[data-role="all"],
+.pm .btn[data-role="accept_all"],
+.pm .btn[data-role="all"],
+.pm button[data-role="accept_all"],
+.pm button[data-role="all"] {
+    background-color: var(--cc-primary-color) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.pm__btn[data-role="accept_all"]:hover,
+.pm__btn[data-role="accept_all"]:focus,
+.pm__btn[data-role="all"]:hover,
+.pm__btn[data-role="all"]:focus,
+.pm .btn[data-role="accept_all"]:hover,
+.pm .btn[data-role="accept_all"]:focus,
+.pm .btn[data-role="all"]:hover,
+.pm .btn[data-role="all"]:focus,
+.pm button[data-role="accept_all"]:hover,
+.pm button[data-role="accept_all"]:focus,
+.pm button[data-role="all"]:hover,
+.pm button[data-role="all"]:focus {
+    background-color: var(--cc-primary-hover-color) !important;
+    outline: none !important;
+}
+
+.pm__btn[data-role="accept_necessary"],
+.pm__btn[data-role="necessary"],
+.pm .btn[data-role="accept_necessary"],
+.pm .btn[data-role="necessary"],
+.pm button[data-role="accept_necessary"],
+.pm button[data-role="necessary"] {
+    background-color: transparent !important;
+    color: var(--cc-text-color) !important;
+    border: 1px solid var(--cc-border-color) !important;
+}
+
+.pm__btn[data-role="accept_necessary"]:hover,
+.pm__btn[data-role="accept_necessary"]:focus,
+.pm__btn[data-role="necessary"]:hover,
+.pm__btn[data-role="necessary"]:focus,
+.pm .btn[data-role="accept_necessary"]:hover,
+.pm .btn[data-role="accept_necessary"]:focus,
+.pm .btn[data-role="necessary"]:hover,
+.pm .btn[data-role="necessary"]:focus,
+.pm button[data-role="accept_necessary"]:hover,
+.pm button[data-role="accept_necessary"]:focus,
+.pm button[data-role="necessary"]:hover,
+.pm button[data-role="necessary"]:focus {
+    background-color: #f9fafb !important;
+    border-color: #d1d5db !important;
+    outline: none !important;
+}
+
+.pm__btn[data-role="save"],
+.pm .btn[data-role="save"],
+.pm button[data-role="save"] {
+    background-color: var(--cc-primary-color) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.pm__btn[data-role="save"]:hover,
+.pm__btn[data-role="save"]:focus,
+.pm .btn[data-role="save"]:hover,
+.pm .btn[data-role="save"]:focus,
+.pm button[data-role="save"]:hover,
+.pm button[data-role="save"]:focus {
+    background-color: var(--cc-primary-hover-color) !important;
+    outline: none !important;
+}
+
+.pm__btn--secondary,
+.pm .btn--secondary {
+    background-color: transparent !important;
+    color: var(--cc-text-color) !important;
+    border: 1px solid var(--cc-border-color) !important;
+}
+
+.pm__btn--secondary:hover,
+.pm__btn--secondary:focus,
+.pm .btn--secondary:hover,
+.pm .btn--secondary:focus {
+    background-color: #f9fafb !important;
+    border-color: #d1d5db !important;
+    outline: none !important;
+}
+
+/* Toggle Switches */
+.section__toggle {
+    accent-color: var(--cc-primary-color) !important;
+}
+
+/* Close Button */
+.cm__btn--close,
+.pm__btn--close {
+    color: var(--cc-text-color) !important;
+}
+
+.cm__btn--close:hover,
+.pm__btn--close:hover {
+    background-color: #f9fafb !important;
+}
+
+/* Links */
+.cc-link {
+    color: var(--cc-primary-color) !important;
+    text-decoration: underline !important;
+}
+
+.cc-link:hover {
+    color: var(--cc-primary-hover-color) !important;
+}
+
+/* Modal Overlay */
+.cm-overlay,
+.pm-overlay {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Active Badge */
+.badge {
+    background-color: #e3e8ff !important;
+    color: var(--cc-primary-color) !important;
+    border-color: #c9d2ff !important;
+}
+

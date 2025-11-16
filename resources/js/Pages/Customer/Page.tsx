@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { Head } from "@inertiajs/react";
-import CookieBanner from "@/components/CookieBanner";
 import {
     injectTrackingCodes,
     isCookieConsentValid,
 } from "@/hooks/useTrackingCodes";
 import { T, useTranslate } from "@tolgee/react";
 import Layout from "@/components/Layout";
+import CustomerCookieBanner from "@/components/CustomerCookieBanner";
 
 interface TrackingCode {
     id: number;
@@ -26,26 +26,32 @@ export default function CustomerPage({
     const { t } = useTranslate();
     
     useEffect(() => {
-        const handleCookiesAccepted = () => {
+        // Check if cookies were already accepted and valid
+        if (isCookieConsentValid()) {
             injectTrackingCodes(trackingCodes);
+        }
+
+        // Listen to CookieConsent events via custom events
+        const handleConsentChange = () => {
+            if (isCookieConsentValid()) {
+                injectTrackingCodes(trackingCodes);
+            }
         };
 
-        // Check if cookies were already accepted and valid
-        if (isCookieConsentValid()) injectTrackingCodes(trackingCodes);
-
-        window.addEventListener("cookiesAccepted", handleCookiesAccepted);
+        // CookieConsent library fires custom events
+        window.addEventListener('cc:onConsent', handleConsentChange);
+        window.addEventListener('cc:onChange', handleConsentChange);
 
         return () => {
-            window.removeEventListener(
-                "cookiesAccepted",
-                handleCookiesAccepted
-            );
+            window.removeEventListener('cc:onConsent', handleConsentChange);
+            window.removeEventListener('cc:onChange', handleConsentChange);
         };
     }, [trackingCodes]);
 
     return (
         <Layout>
             <Head title={t("customer.title", pageTitle)} />
+            <CustomerCookieBanner />
             <div className="py-8">
                 <div className="text-center">
                     <h1 className="text-4xl font-bold text-gray-900 mb-4">
@@ -61,7 +67,6 @@ export default function CustomerPage({
                         />
                     </p>
                 </div>
-                <CookieBanner />
             </div>
         </Layout>
     );
